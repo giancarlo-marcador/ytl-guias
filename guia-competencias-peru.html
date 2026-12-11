@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía: competencias del colegio y de la universidad en Perú y YoTeLeoEseLibro.com</title>
+<style>
+  :root{
+    --bg:#fbf7f1; --paper:#ffffff; --ink:#2b2622; --muted:#6b625a;
+    --line:#e8dfd3; --accent:#b5552d; --accent-soft:#f6e6db;
+    --gov:#2f4a5e; --gov-soft:#e7eef3; --ytl:#8a4a1f; --ytl-soft:#fbeee2;
+    --uni:#3d5a4a; --uni-soft:#e6efe9;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);word-break:break-word}
+  h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+  p{margin:0 0 .9em}
+  ul{margin:.2em 0 .9em;padding-left:1.2em}
+  li{margin:.25em 0}
+
+  /* Encabezado */
+  header.hero{background:linear-gradient(135deg,#3a2a22 0%,#5a3a2a 60%,#8a4a2a 100%);color:#fff;padding:48px 0 40px}
+  .kicker{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  header.hero h1{font-size:clamp(28px,4.2vw,44px);font-weight:750;max-width:860px}
+  header.hero p.sub{font-size:clamp(17px,2vw,20px);max-width:820px;color:#f4e9df;margin:0}
+  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .toc a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:7px 14px;border-radius:999px;font-size:15px}
+
+  /* Secciones */
+  section.bloque{padding:44px 0 10px}
+  .bloque-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px;
+    padding-bottom:16px;border-bottom:3px solid var(--line)}
+  .bloque-num{flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:22px;color:#fff;background:var(--gov)}
+  #universidades .bloque-num{background:var(--uni)}
+  .bloque-head .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .bloque-head h2{font-size:clamp(24px,3.2vw,34px);margin:2px 0 0}
+  h3{font-size:clamp(19px,2.2vw,23px);margin-top:34px}
+  h4{font-size:17px}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+  .note{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:16px 0}
+  .note strong.t{display:block;margin-bottom:4px}
+  .note p:last-child{margin:0}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat .v{font-size:30px;font-weight:800;color:var(--accent);line-height:1.1}
+  .stat .l{font-size:15px;color:var(--ink);margin-top:4px}
+  .stat .s{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .big-numbers{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 6px}
+  .bn{flex:1 1 200px;background:var(--gov);color:#fff;border-radius:14px;padding:16px 18px}
+  .bn b{font-size:34px;display:block;line-height:1.1}
+  .bn span{font-size:15px}
+
+  /* Tabla de contraste */
+  .contrast{margin:18px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+  .contrast .row{display:grid;grid-template-columns:1fr 1fr}
+  .contrast .hd{font-weight:800;font-size:16px;padding:14px 18px;color:#fff}
+  .contrast .hd.gov{background:var(--gov)}
+  .contrast .hd.ytl{background:var(--accent)}
+  .contrast .cell{padding:16px 18px;border-top:1px solid var(--line)}
+  .contrast .cell.g{background:var(--gov-soft)}
+  .contrast .cell.y{background:var(--ytl-soft);border-left:1px solid var(--line)}
+  .contrast .cell .name{font-weight:750;font-size:17px}
+  .contrast .cell .area{display:inline-block;font-size:13px;color:var(--muted);margin-top:3px}
+  .contrast .cell .lbl{display:none;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+  .contrast .cell p{margin:.4em 0 0}
+
+  /* Historia del Perú */
+  .historia{background:#fff;border:2px solid #d9b48f;border-radius:18px;padding:24px;margin:22px 0}
+  .historia .tag{display:inline-block;background:#7a3b1a;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .historia ul li strong{color:var(--ytl)}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+  .feat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .feat b{display:block;margin-bottom:4px;color:var(--ytl)}
+
+  .pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+  .pitch .p{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:16px 18px}
+  .pitch .p b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+  .norms{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+  .norm{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--uni);border-radius:12px;padding:16px 18px}
+  .norm h4{margin-bottom:6px}
+  .norm p:last-child{margin:0}
+
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:14px 0}
+  summary{cursor:pointer;font-weight:700}
+  .tuning{columns:2;column-gap:28px;font-size:15px;margin-top:10px}
+
+  .sources li{margin:.5em 0}
+  footer{margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+  /* Celular */
+  @media (max-width:760px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    header.hero{padding:34px 0 30px}
+    .stats,.pitch,.norms{grid-template-columns:1fr}
+    .card,.historia{padding:18px}
+    .bloque-num{width:44px;height:44px;font-size:19px}
+    .contrast .row{grid-template-columns:1fr}
+    .contrast .hd.ytl{display:none}
+    .contrast .cell.y{border-left:none;border-top:1px dashed #d9b48f;padding-top:12px}
+    .contrast .cell .lbl{display:block}
+    .contrast .cell.g .lbl{color:var(--gov)}
+    .contrast .cell.y .lbl{color:var(--accent)}
+    .tuning{columns:1}
+  }
+  @media print{
+    body{background:#fff;font-size:12pt}
+    header.hero{background:#fff;color:#000;border-bottom:2px solid #000;padding:10px 0}
+    header.hero p.sub{color:#000}
+    .toc,.kicker{display:none}
+    .contrast .cell,.card,.note,.stat,.norm{break-inside:avoid}
+    details{display:block}
+    details > *{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Yo Te Leo Ese Libro · Guía para comunicaciones</span>
+    <h1>Lo que el Perú exige a sus estudiantes y cómo YoTeLeoEseLibro.com se alinea</h1>
+    <p class="sub">Esta guía sirve para argumentar, con respaldo oficial, el valor de YoTeLeoEseLibro.com frente a colegios, universidades y el Estado.</p>
+    <nav class="toc">
+      <a href="#colegio">1 · Colegios</a>
+      <a href="#universidades">2 · Universidades</a>
+      <a href="#fuentes">Fuentes y transparencia</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======================= COLEGIO ======================= -->
+<section class="bloque" id="colegio">
+  <div class="bloque-head">
+    <div class="bloque-num">1</div>
+    <div>
+      <div class="eyebrow">Primera parte</div>
+      <h2>Colegios: el Currículo Nacional</h2>
+    </div>
+  </div>
+
+  <h3>¿Qué es el Currículo Nacional y cuántas competencias exige?</h3>
+  <div class="card">
+    <p>El <strong>Currículo Nacional de la Educación Básica (CNEB)</strong> es el documento del <strong>Ministerio de Educación (MINEDU)</strong> que dice qué debe aprender cada estudiante del colegio, desde Inicial hasta el final de Secundaria. Funciona como la «hoja de ruta» oficial de la educación escolar en el Perú.</p>
+    <ul>
+      <li><strong>2016:</strong> se aprueba con la <strong>R.M. N.° 281-2016-MINEDU</strong> (R.M. significa «Resolución Ministerial», una norma firmada por el ministro).</li>
+      <li><strong>2017:</strong> se modifica con la <strong>R.M. N.° 159-2017-MINEDU</strong>. El texto oficial publicado por el MINEDU ya incluye esta modificación.</li>
+      <li><strong>2026:</strong> en julio se creó una comisión para dar seguimiento a la actualización curricular (R.M. N.° 393-2026-MINEDU), pero fue <strong>dejada sin efecto el 2 de setiembre de 2026</strong> por la R.M. N.° 518-2026-MINEDU. No se publicó un currículo nuevo.</li>
+    </ul>
+    <p style="margin:0">Por eso, <strong>a diciembre de 2026 el CNEB sigue vigente</strong>.</p>
+  </div>
+
+  <div class="note">
+    <strong class="t">¿Son 12 o 21 competencias? No.</strong>
+    <p>No se encontró ninguna norma peruana con 12 ni con 21 competencias de egreso. Lo oficial son <strong>11 aprendizajes del Perfil de egreso</strong> (la descripción de lo que debe lograr un estudiante al terminar el colegio), que se desarrollan a través de <strong>31 competencias en Secundaria</strong>: 29 de las áreas curriculares (Comunicación, Matemática, Ciencias Sociales, etc.) más 2 competencias transversales, que se trabajan en todas las áreas.</p>
+  </div>
+
+  <div class="big-numbers">
+    <div class="bn"><b>11</b><span>aprendizajes del Perfil de egreso</span></div>
+    <div class="bn"><b>31</b><span>competencias en Secundaria (29 de áreas + 2 transversales)</span></div>
+  </div>
+  <p style="color:var(--muted);font-size:15px">Una <strong>competencia</strong> es la capacidad de combinar conocimientos, habilidades y actitudes para actuar bien en una situación concreta; por ejemplo, «Lee diversos tipos de textos escritos».</p>
+
+  <h3>¿Por qué importa la lectura? El contexto en cifras</h3>
+  <div class="stats">
+    <div class="stat"><div class="v">47,3 %</div><div class="l">de peruanos de 18 a 64 años leyó al menos un libro en el último año.</div><div class="s">Encuesta Nacional de Lectura (ENL) 2022 · Ministerio de Cultura e INEI</div></div>
+    <div class="stat"><div class="v">1,9</div><div class="l">libros al año leen en promedio las personas que saben leer.</div><div class="s">ENL 2022 · Solo 6,5 % asistió a una biblioteca.</div></div>
+    <div class="stat"><div class="v">408</div><div class="l">puntos obtuvo Perú en Lectura en PISA 2022, pegado al corte mínimo (407). En Matemática: 391, bajo el mínimo (420).</div><div class="s">PISA: prueba internacional de la OCDE a estudiantes de 15 años · Informe nacional PISA 2022</div></div>
+  </div>
+  <p>En pocas palabras: menos de la mitad de los adultos leyó un libro en el último año, y la comprensión lectora al terminar el colegio está justo en el límite mínimo. Ahí entra el valor de una herramienta que acerca los libros.</p>
+
+  <h3>Las 7 competencias (de las 31) que calzan directamente con YoTeLeoEseLibro.com</h3>
+  <p>La tabla compara, lado a lado, lo que pide el gobierno peruano y lo que ofrece la app para practicar cada competencia.</p>
+
+  <div class="contrast">
+    <div class="row">
+      <div class="hd gov">Lo que exige el gobierno peruano (CNEB)</div>
+      <div class="hd ytl">Lo que cumple YoTeLeoEseLibro.com</div>
+    </div>
+
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">1. Lee diversos tipos de textos escritos</div><span class="area">Área: Comunicación</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Permite leer y escuchar libros completos, y <strong>Memor.iA</strong> pregunta y repregunta sobre lo leído. La lectura se vuelve una conversación, no solo descifrar palabras.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">2. Se comunica oralmente en lengua materna</div><span class="area">Área: Comunicación · argumentar y explicar</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Con Memor.iA, el estudiante conversa por voz con el libro, explica y defiende lo que entendió. Practica argumentar con un interlocutor paciente.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">3. Construye interpretaciones históricas</div><span class="area">Área: Ciencias Sociales</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>La serie <strong>Historia del Perú</strong>, en español y quechua, acerca los procesos históricos del país en formato de lectura y audio.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">4. Gestiona responsablemente los recursos económicos</div><span class="area">Área: Ciencias Sociales · finanzas personales</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Libros de finanzas personales y emprendimiento, narrados en audio y con los que se puede conversar con Memor.iA.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">5. Construye su identidad</div><span class="area">Área: Desarrollo Personal, Ciudadanía y Cívica · raíces históricas y culturales</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Historia del Perú en español y quechua, conectada con las raíces históricas y culturales que dan sentido de pertenencia (Perfil de egreso 1).</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">6. Se desenvuelve en los entornos virtuales generados por las TIC</div><span class="area">Competencia transversal · TIC = tecnologías de la información y la comunicación</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Es una herramienta digital con propósito educativo: sirve para gestionar información y aprendizaje, no solo para entretenerse.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">7. Gestiona su aprendizaje de manera autónoma</div><span class="area">Competencia transversal</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Aprendizaje personalizado: cada estudiante elige qué libro leer o escuchar, a qué ritmo y en qué momento.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong class="t">Nota honesta sobre las otras 24 competencias</strong>
+    <p>Las otras 24 competencias corresponden a áreas que no se cruzan directamente en este puente, como Educación Física, Educación Religiosa, Arte, Matemática, Ciencia y Tecnología, la escritura o las lenguas extranjeras como práctica directa. Aun así, el puente también toca de forma general el castellano como segunda lengua, el acceso a libros en inglés narrados en español y las lecturas de emprendimiento.</p>
+  </div>
+
+  <h3>Puente argumentativo: qué ofrece YoTeLeoEseLibro.com</h3>
+  <p>En simple: es una app que acerca los libros a más personas, leyéndolos o escuchándolos, y que permite conversar sobre lo leído.</p>
+  <div class="features">
+    <div class="feat"><b>Lectura y narración</b>Audio natural en español de libros y PDF de cualquier idioma.</div>
+    <div class="feat"><b>Memor.iA</b>Conversar por voz con el libro para preguntar, argumentar y afianzar la comprensión.</div>
+    <div class="feat"><b>Aprendizaje personalizado</b>Cada persona avanza a su ritmo y elige cómo leer o escuchar.</div>
+    <div class="feat"><b>Accesibilidad</b>El libro se puede escuchar: útil para quien lee con dificultad o no puede leer en papel.</div>
+  </div>
+
+  <div class="historia">
+    <span class="tag">Ángulo destacado</span>
+    <h4 style="font-size:21px">Historia del Perú, en español y quechua</h4>
+    <p>Una serie sobre identidad cultural, interculturalidad, historia y ciudadanía que conecta con varias líneas oficiales a la vez:</p>
+    <ul>
+      <li><strong>Identidad cultural (Perfil de egreso 1):</strong> el estudiante valora «las raíces históricas y culturales que le dan sentido de pertenencia».</li>
+      <li><strong>Comprensión histórica (Perfil de egreso 2):</strong> comprende «los procesos históricos y sociales de nuestro país y del mundo». Se relaciona con la competencia «Construye interpretaciones históricas».</li>
+      <li><strong>Interculturalidad y lenguas originarias (Perfil de egreso 5):</strong> el CNEB reconoce 47 lenguas originarias y la interculturalidad como forma de convivencia.</li>
+      <li><strong>Ley Universitaria N.° 30220:</strong> el art. 6.7 pide afirmar y transmitir las identidades culturales del país, y el art. 40 hace obligatoria la enseñanza de un idioma extranjero o de una lengua nativa, como el quechua o el aimara.</li>
+    </ul>
+    <p style="margin:0">Por eso, una serie en español y quechua es <strong>el argumento más cercano al Estado y a los colegios públicos</strong>.</p>
+  </div>
+
+  <h4>El mensaje en una frase, según el público</h4>
+  <div class="pitch">
+    <div class="p"><b>Colegios</b>«Practican leer, argumentar y usar la tecnología con propósito, que son parte del Perfil de egreso del CNEB.»</div>
+    <div class="p"><b>Universidades</b>«Suma recursos virtuales de lectura e investigación que la acreditación evalúa, y una vía de inclusión y responsabilidad social.»</div>
+    <div class="p"><b>Estado</b>«Acerca libros e historia del Perú, en español y quechua, a una población donde menos de la mitad leyó un libro en el último año.»</div>
+  </div>
+</section>
+
+<!-- ======================= UNIVERSIDADES ======================= -->
+<section class="bloque" id="universidades">
+  <div class="bloque-head">
+    <div class="bloque-num">2</div>
+    <div>
+      <div class="eyebrow">Segunda parte</div>
+      <h2>Universidades: qué se pide al egresado</h2>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong class="t">Importante: en la universidad no hay un «Currículo Nacional»</strong>
+    <p>En Perú <strong>no existe un reglamento único de competencias universitarias equivalente al CNEB</strong>. Cada universidad define su propio <strong>perfil de egreso</strong> (lo que debe saber y saber hacer su graduado) dentro del marco de varias normas: la Ley Universitaria N.° 30220, la SUNEDU, el SINEACE / Coneau y la Política Nacional de Educación Superior y Técnico-Productiva. Además, se apoya en referentes internacionales.</p>
+  </div>
+
+  <h3>Las normas y referentes que marcan el camino</h3>
+  <div class="norms">
+    <div class="norm">
+      <h4>Ley Universitaria N.° 30220 (2014)</h4>
+      <p>Es la ley que regula las universidades en el Perú. Entre sus fines están formar profesionales de manera <strong>integral y con responsabilidad social</strong> (art. 6.2), promover la <strong>investigación</strong> (art. 6.5) y afirmar y transmitir las <strong>identidades culturales</strong> del país (art. 6.7).</p>
+      <ul>
+        <li><strong>Art. 40:</strong> es obligatoria la enseñanza de un idioma extranjero (de preferencia inglés) o de una lengua nativa (de preferencia quechua o aimara).</li>
+        <li><strong>Art. 124:</strong> la <strong>responsabilidad social universitaria</strong> es la gestión ética del impacto de la universidad en la sociedad.</li>
+      </ul>
+    </div>
+    <div class="norm">
+      <h4>SUNEDU · Condiciones Básicas de Calidad</h4>
+      <p>La <strong>SUNEDU</strong> (Superintendencia Nacional de Educación Superior Universitaria) es el organismo que autoriza el funcionamiento de las universidades, lo que se llama «licenciamiento». Para licenciarse hay que cumplir ocho <strong>Condiciones Básicas de Calidad</strong>. Una de ellas incluye el <strong>acervo bibliográfico</strong> (la colección de libros y materiales): puede ser físico o virtual, y las bibliotecas virtuales deben estar suscritas.</p>
+    </div>
+    <div class="norm">
+      <h4>SINEACE / Coneau · Modelo de acreditación 2025</h4>
+      <p>El <strong>SINEACE</strong> (Sistema Nacional de Evaluación, Acreditación y Certificación de la Calidad Educativa), a través del <strong>Coneau</strong> (su órgano para las universidades), evalúa la calidad de los programas con 10 estándares. En su modelo de 2025:</p>
+      <ul>
+        <li><strong>Criterio 2.2:</strong> el perfil de egreso debe incluir competencias genéricas y específicas, actitudes y valores.</li>
+        <li><strong>Criterio 5.5:</strong> los recursos de referencia físicos y virtuales (libros, revistas, bases de datos) deben ser accesibles y suficientes.</li>
+        <li><strong>Estándar 6:</strong> se mide el impacto en egresados y empleadores.</li>
+      </ul>
+    </div>
+    <div class="norm">
+      <h4>Política Nacional de Educación Superior y Técnico-Productiva</h4>
+      <p>Aprobada con el <strong>D.S. N.° 012-2020-MINEDU</strong> (D.S. = Decreto Supremo). Su objetivo central es que los jóvenes tengan una <strong>formación integral</strong> para desarrollar sus potencialidades y contribuir a la competitividad del país. Tiene 6 objetivos prioritarios.</p>
+    </div>
+  </div>
+
+  <h4>Referentes internacionales</h4>
+  <ul>
+    <li><strong>UNESCO</strong> (Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura): promueve la alfabetización mediática e informacional (acceder, evaluar y usar información de forma ética) y, en su informe de 2021, señala la alfabetización digital como una de las formas de cultura esenciales del siglo XXI.</li>
+    <li><strong>OCDE Learning Compass 2030</strong> (OCDE = Organización para la Cooperación y el Desarrollo Económicos): propone competencias transformadoras, y entre sus fundamentos básicos están leer, comprender, interpretar y crear información en distintos formatos.</li>
+    <li><strong>Proyecto Tuning América Latina:</strong> reúne <strong>27 competencias genéricas</strong> para carreras universitarias, acordadas con académicos, estudiantes, graduados y empleadores de la región. No es una ley: es un referente.</li>
+  </ul>
+  <details>
+    <summary>Ver las 27 competencias genéricas de Tuning América Latina</summary>
+    <ol class="tuning">
+      <li>Capacidad de abstracción, análisis y síntesis</li>
+      <li>Capacidad de aplicar los conocimientos en la práctica</li>
+      <li>Capacidad para organizar y planificar el tiempo</li>
+      <li>Conocimientos sobre el área de estudio y la profesión</li>
+      <li>Responsabilidad social y compromiso ciudadano</li>
+      <li>Capacidad de comunicación oral y escrita</li>
+      <li>Capacidad de comunicación en un segundo idioma</li>
+      <li>Habilidades en el uso de las tecnologías de la información y de la comunicación</li>
+      <li>Capacidad de investigación</li>
+      <li>Capacidad de aprender y actualizarse permanentemente</li>
+      <li>Habilidades para buscar, procesar y analizar información procedente de fuentes diversas</li>
+      <li>Capacidad crítica y autocrítica</li>
+      <li>Capacidad para actuar en nuevas situaciones</li>
+      <li>Capacidad creativa</li>
+      <li>Capacidad para identificar, plantear y resolver problemas</li>
+      <li>Capacidad para tomar decisiones</li>
+      <li>Capacidad de trabajo en equipo</li>
+      <li>Habilidades interpersonales</li>
+      <li>Capacidad de motivar y conducir hacia metas comunes</li>
+      <li>Compromiso con la preservación del medio ambiente</li>
+      <li>Compromiso con su medio socio-cultural</li>
+      <li>Valoración y respeto por la diversidad y multiculturalidad</li>
+      <li>Habilidad para trabajar en contextos internacionales</li>
+      <li>Habilidad para trabajar en forma autónoma</li>
+      <li>Capacidad para formular y gestionar proyectos</li>
+      <li>Compromiso ético</li>
+      <li>Compromiso con la calidad</li>
+    </ol>
+  </details>
+
+  <h3>Contraste: lo que pide el marco universitario y lo que cumple YoTeLeoEseLibro.com</h3>
+  <div class="contrast">
+    <div class="row">
+      <div class="hd gov">Lo que exige el gobierno peruano (marco universitario)</div>
+      <div class="hd ytl">Lo que cumple YoTeLeoEseLibro.com</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">Formación integral e investigación</div><span class="area">Ley 30220, art. 6.2 y 6.5</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Memor.iA ayuda a revisar marcos teóricos, tesis y papers por voz, y el audio convierte a español textos en otros idiomas. Más acceso a bibliografía, también en inglés técnico.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">Acervo bibliográfico físico o virtual, con bibliotecas virtuales suscritas</div><span class="area">SUNEDU · Condiciones Básicas de Calidad</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Funciona como suscripción institucional. Una licencia institucional cabe en el indicador de acervo virtual (conviene confirmarlo con la oficina de licenciamiento de cada universidad).</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">Recursos de referencia virtuales accesibles y suficientes</div><span class="area">SINEACE / Coneau 2025 · criterio 5.5</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Es un recurso virtual de lectura para docentes y estudiantes. Suma al acervo virtual sin obras físicas, algo que el criterio evalúa.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">Perfil de egreso con competencias genéricas y específicas</div><span class="area">SINEACE / Coneau 2025 · criterio 2.2 · Tuning AL (comunicación oral y escrita, aprender permanentemente, buscar y analizar información, capacidad crítica)</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Lectura guiada y conversación con el libro: hábitos que las competencias genéricas piden desarrollar.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">Identidades culturales e idioma extranjero o lengua nativa (quechua o aimara)</div><span class="area">Ley 30220, art. 6.7 y art. 40</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Serie <strong>Historia del Perú</strong> en español y quechua: material cultural para ingresantes y para carreras como Educación o Arqueología. También da acceso a libros en otros idiomas narrados en español.</div>
+    </div>
+    <div class="row">
+      <div class="cell g"><span class="lbl">Lo que exige el gobierno peruano</span><div class="name">Responsabilidad social universitaria e inclusión</div><span class="area">Ley 30220, art. 124</span></div>
+      <div class="cell y"><span class="lbl">Lo que cumple YoTeLeoEseLibro.com</span>Lectura en audio para estudiantes con dificultad visual o de lectura, y material para proyectos de extensión. Inclusión y alfabetización como proyecto de responsabilidad social.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FUENTES ======================= -->
+<section class="bloque" id="fuentes">
+  <div class="bloque-head">
+    <div class="bloque-num" style="background:#6b625a">✓</div>
+    <div>
+      <div class="eyebrow">Para argumentar con honestidad</div>
+      <h2>Nota de transparencia y fuentes oficiales</h2>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong class="t">Esto es un argumento de alineamiento</strong>
+    <p>Lo que YoTeLeoEseLibro.com permite practicar coincide con lo que piden las normas. Todavía <strong>no existe un estudio de impacto</strong> de YoTeLeoEseLibro.com en las competencias de estudiantes peruanos, y tampoco se encontraron <strong>datos oficiales recientes de comprensión lectora en universitarios</strong> peruanos. La descripción de la app proviene de su fundador.</p>
+  </div>
+
+  <h4>Fuentes principales</h4>
+  <ul class="sources">
+    <li><a href="https://www.minedu.gob.pe/curriculo/pdf/curriculo-nacional-de-la-educacion-basica.pdf">Currículo Nacional de la Educación Básica</a> (texto oficial con la R.M. 159-2017) · MINEDU</li>
+    <li><a href="https://www.gob.pe/institucion/minedu/normas-legales/169815-159-2017-minedu">R.M. N.° 159-2017-MINEDU</a> · gob.pe</li>
+    <li><a href="https://busquedas.elperuano.pe/dispositivo/NL/2536346-1">R.M. N.° 393-2026-MINEDU</a>, comisión de actualización curricular · El Peruano</li>
+    <li><a href="https://busquedas.elperuano.pe/dispositivo/NL/2550694-1">R.M. N.° 518-2026-MINEDU</a>, deja sin efecto la R.M. 393-2026 · El Peruano</li>
+    <li><a href="https://www.minedu.gob.pe/curriculo/actualizacion.php">Actualización del Currículo Nacional</a> · MINEDU</li>
+    <li><a href="https://cdn.www.gob.pe/uploads/document/file/5639775/4994649-29-12-23_libroleyuniversitaria-final.pdf">Ley Universitaria N.° 30220</a> (texto actualizado) · gob.pe</li>
+    <li><a href="https://www.sunedu.gob.pe/aprueban-el-modelo-de-licenciamiento-y-su-implementacion-en-el-sistema-universitario-peruano/">SUNEDU: Resolución 006-2015-SUNEDU/CD, Modelo de Licenciamiento</a></li>
+    <li><a href="https://cdn.www.gob.pe/uploads/document/file/8745517/7020546-modelo-de-acreditacion-de-programas-de-estudios-de-educacion-superior-universitaria-coneau-f.pdf">Modelo de Acreditación para Programas de Estudios del Coneau 2025</a> · gob.pe</li>
+    <li><a href="https://www.gob.pe/institucion/minedu/noticias/297020-minedu-aprueba-la-politica-nacional-de-educacion-superior-y-tecnico-productiva-al-2030">Política Nacional de Educación Superior y Técnico-Productiva al 2030</a> · MINEDU</li>
+    <li><a href="https://www.gob.pe/institucion/cultura/noticias/748481-ministra-de-cultura-el-47-3-de-peruanos-leyo-por-lo-menos-un-libro-segun-la-encuesta-nacional-de-lectura-2022">Encuesta Nacional de Lectura 2022</a> · Ministerio de Cultura</li>
+    <li><a href="https://www.oecd.org/content/dam/oecd/en/about/programmes/edu/pisa/publications/national-reports/pisa-2022/Informe%20Nacional%20PISA_2022_PER.pdf">El Perú en PISA 2022: informe nacional de resultados</a> · OCDE y MINEDU</li>
+    <li><a href="https://www.unesco.org/mil4teachers/es/curriculum-framework">Currículum y marco de competencias AMI</a> · UNESCO</li>
+    <li><a href="https://www.unesco.org/es/articles/reimaginar-juntos-nuestros-futuros-un-nuevo-contrato-social-para-la-educacion">Reimaginar juntos nuestros futuros</a> (2021) · UNESCO</li>
+    <li><a href="https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Transformative_Competencies_for_2030_concept_note.pdf">Transformative Competencies for 2030</a> · OCDE Learning Compass 2030</li>
+    <li><a href="https://tuningacademy.org/es/competencias/genericas/competencias-genericas-tuning-america-latina-i-ii-iii/competencias-genericas-tuning-al-i-ii-y-iii/">Competencias genéricas Tuning América Latina</a> · Tuning Academy</li>
+  </ul>
+</section>
+
+<footer>Guía elaborada con datos oficiales investigados y verificados. Información vigente a diciembre de 2026.</footer>
+
+</main>
+</body>
+</html>
