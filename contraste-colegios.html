@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Lo que exige el gobierno peruano vs. Lo que cumple YoTeLeoEseLibro.com</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Currículo Nacional (CNEB): las 31 competencias y las 7 que califica YoTeLeoEseLibro.com</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; background: #f4f6f8; }
@@ -20,6 +20,47 @@
   .sub { margin-top: 16px; font-size: 22px; line-height: 1.45; color: #475569; max-width: 1000px; margin-left: auto; margin-right: auto; }
   .sub b { color: #1e3a5f; }
 
+  /* Títulos de bloque */
+  .block { margin-top: 40px; }
+  .block-title { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .block-title .step { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #1e3a5f; color: #fff;
+                       font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .block-title h2 { font-size: 28px; line-height: 1.25; font-weight: 800; color: #0f1f36; }
+  .block-title p { font-size: 16.5px; color: #64748b; margin-top: 2px; }
+
+  /* Bloque 1: contexto */
+  .context { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; }
+  .card .label { display: inline-block; font-size: 13.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase;
+                 color: #1e3a5f; border-bottom: 3px solid #0f766e; padding-bottom: 4px; margin-bottom: 12px; }
+  .card p { font-size: 18px; line-height: 1.5; color: #334155; }
+  .card p b { color: #0f1f36; }
+  .card .big { font-size: 40px; font-weight: 800; color: #1e3a5f; line-height: 1; margin-bottom: 8px; }
+  .card .big small { font-size: 18px; font-weight: 700; color: #64748b; }
+  .card.hl { background: #ecf8f5; border-color: #bfe2d9; }
+  .card.hl .label { color: #0b5d57; }
+  .card.hl .big { color: #0f766e; }
+
+  /* Bloque 2: lista de 31 */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; font-size: 16px; color: #475569; }
+  .chip { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+          background: #0f766e; color: #fff; white-space: nowrap; }
+  .list31 { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .list31 li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1.5px solid #e2e8f0;
+               border-radius: 12px; padding: 14px 16px; }
+  .list31 li.ok { background: #ecf8f5; border-color: #8fcfbe; }
+  .list31 .n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #1e3a5f; color: #fff; font-weight: 800;
+               font-size: 16px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .list31 li.ok .n { background: #0f766e; }
+  .list31 .body { flex: 1; min-width: 0; }
+  .list31 .name { font-size: 18px; line-height: 1.35; font-weight: 700; color: #0f1f36; }
+  .list31 .meta { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .list31 .area { display: inline-block; font-size: 13.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+                  background: #dbe5f1; color: #1e3a5f; }
+  .list31 li.ok .area { background: #d3eee7; color: #0b5d57; }
+  .list-note { margin-top: 12px; font-size: 15px; line-height: 1.5; color: #64748b; }
+
+  /* Bloque 3: contraste (diseño original) */
   .grid { display: grid; grid-template-columns: 1fr 56px 1fr; }
   .colhead { border-radius: 16px; padding: 20px 26px; color: #fff; display: flex; align-items: center; gap: 16px; min-height: 92px; }
   .colhead.left { background: #1e3a5f; }
@@ -28,22 +69,18 @@
                   display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; }
   .colhead h2 { font-size: 25px; line-height: 1.25; font-weight: 800; }
   .colhead p { font-size: 16px; margin-top: 3px; opacity: .9; font-weight: 500; }
-  .midhead { }
 
-  .row { display: contents; }
   .cell { margin-top: 14px; border-radius: 14px; padding: 20px 24px; display: flex; gap: 16px; align-items: flex-start;
           border: 1.5px solid; min-height: 112px; }
   .cell.left { background: #eef3f9; border-color: #c9d7e8; }
   .cell.right { background: #ecf8f5; border-color: #bfe2d9; }
-  .badge { flex: none; width: 40px; height: 40px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 20px;
+  .badge { flex: none; min-width: 40px; height: 40px; padding: 0 6px; border-radius: 20px; color: #fff; font-weight: 800; font-size: 19px;
            display: flex; align-items: center; justify-content: center; margin-top: 2px; }
   .left .badge { background: #1e3a5f; }
-  .right .badge { background: #0f766e; }
   .txt { flex: 1; }
-  .txt .name { font-size: 23px; line-height: 1.3; font-weight: 700; color: #0f1f36; }
+  .txt .name { font-size: 22px; line-height: 1.3; font-weight: 700; color: #0f1f36; }
   .txt .area { display: inline-block; margin-top: 8px; font-size: 15.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
   .left .txt .area { background: #dbe5f1; color: #1e3a5f; }
-  .right .txt .area { background: #d3eee7; color: #0b5d57; }
   .right .txt p { font-size: 21px; line-height: 1.42; color: #1f2937; }
   .right .txt p b { color: #0b5d57; font-weight: 800; }
 
@@ -57,12 +94,31 @@
   footer .ctx b { color: #0f1f36; }
   footer .note { margin-top: 10px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 16.5px; line-height: 1.5; color: #64748b; }
   footer .note b { color: #475569; }
+  footer .src { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: #94a3b8; }
+  footer a { color: #64748b; }
 
+  @media (max-width: 900px) {
+    .context { grid-template-columns: 1fr; }
+  }
   @media (max-width: 800px) {
     .wrap { padding: 24px 16px 28px; }
     h1 { font-size: 26px; }
     .kicker { font-size: 12px; letter-spacing: 1.2px; padding: 6px 12px; }
     .sub { font-size: 16px; }
+    .block { margin-top: 30px; }
+    .block-title { gap: 10px; margin-bottom: 14px; }
+    .block-title .step { width: 36px; height: 36px; font-size: 18px; border-radius: 10px; }
+    .block-title h2 { font-size: 21px; }
+    .block-title p { font-size: 14px; }
+    .card { padding: 16px 18px; }
+    .card p { font-size: 16px; }
+    .card .big { font-size: 32px; }
+    .list31 { grid-template-columns: 1fr; gap: 8px; }
+    .list31 li { padding: 12px 14px; gap: 12px; }
+    .list31 .n { width: 32px; height: 32px; font-size: 14.5px; }
+    .list31 .name { font-size: 16.5px; }
+    .list31 .area { font-size: 12.5px; }
+    .legend { font-size: 14.5px; }
     .grid { grid-template-columns: 1fr; }
     .midhead { display: none; }
     .colhead { min-height: 0; padding: 14px 16px; }
@@ -85,13 +141,87 @@
   <header>
     <div class="kicker">Currículo Nacional de la Educación Básica · Perú</div>
     <h1>Lo que exige el gobierno peruano <span class="vs">vs.</span><br>Lo que cumple <span class="ytl">YoTeLeoEseLibro.com</span></h1>
-    <p class="sub"><b>7 de las 31 competencias del Currículo Nacional (MINEDU)</b> conectadas con lectura en audio, Memor.iA e Historia del Perú</p>
+    <p class="sub">Qué es el Currículo Nacional, las <b>31 competencias</b> que deben lograr los escolares y las <b>7 en las que califica YoTeLeoEseLibro.com</b></p>
   </header>
+
+  <!-- BLOQUE 1: CONTEXTO -->
+  <section class="block" id="contexto">
+    <div class="block-title">
+      <div class="step">1</div>
+      <div><h2>¿Qué exige el gobierno del Perú?</h2><p>En pocas palabras</p></div>
+    </div>
+    <div class="context">
+      <div class="card">
+        <span class="label">Qué es</span>
+        <p>El <b>Currículo Nacional de la Educación Básica (CNEB)</b> es la norma oficial del Ministerio de Educación que define qué deben aprender todos los escolares del Perú. Fue aprobado con la <b>R.M. N.° 281-2016-MINEDU</b> y modificado por la <b>R.M. N.° 159-2017-MINEDU</b>.</p>
+      </div>
+      <div class="card">
+        <span class="label">Por qué 31 competencias</span>
+        <div class="big">11 <small>aprendizajes del Perfil de egreso</small></div>
+        <p>El Estado no quiere alumnos que solo memoricen datos. Quiere que al terminar el colegio logren <b>11 aprendizajes clave</b>: reconocerse y valorar su cultura, convivir en democracia, entender su historia, comunicarse bien, pensar con criterio, manejar sus finanzas, emprender, cuidar su salud, apreciar el arte, usar la tecnología y aprender por su cuenta. Esos 11 aprendizajes se trabajan y se evalúan a lo largo del colegio en <b>31 competencias concretas</b>.</p>
+      </div>
+      <div class="card hl">
+        <span class="label">Dónde entramos</span>
+        <div class="big">7 <small>de 31 competencias</small></div>
+        <p><b>YoTeLeoEseLibro.com</b> apoya directamente <b>7 de esas 31 competencias</b> con libros en audio, conversación con Memor.iA y la serie Historia del Perú.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 2: LAS 31 COMPETENCIAS -->
+  <section class="block" id="competencias">
+    <div class="block-title">
+      <div class="step">2</div>
+      <div><h2>Las 31 competencias del Currículo Nacional</h2><p>Lista oficial del MINEDU, con su área curricular</p></div>
+    </div>
+    <div class="legend"><span class="chip">Califica YoTeLeoEseLibro</span> <span>= competencia que la plataforma apoya directamente (7 de 31)</span></div>
+    <ol class="list31">
+      <li class="ok"><span class="n">1</span><div class="body"><div class="name">Construye su identidad</div><div class="meta"><span class="area">Desarrollo Personal, Ciudadanía y Cívica</span><span class="chip">Califica YoTeLeoEseLibro</span></div></div></li>
+      <li><span class="n">2</span><div class="body"><div class="name">Se desenvuelve de manera autónoma a través de su motricidad</div><div class="meta"><span class="area">Educación Física</span></div></div></li>
+      <li><span class="n">3</span><div class="body"><div class="name">Asume una vida saludable</div><div class="meta"><span class="area">Educación Física</span></div></div></li>
+      <li><span class="n">4</span><div class="body"><div class="name">Interactúa a través de sus habilidades sociomotrices</div><div class="meta"><span class="area">Educación Física</span></div></div></li>
+      <li><span class="n">5</span><div class="body"><div class="name">Aprecia de manera crítica manifestaciones artístico-culturales</div><div class="meta"><span class="area">Arte y Cultura</span></div></div></li>
+      <li><span class="n">6</span><div class="body"><div class="name">Crea proyectos desde los lenguajes artísticos</div><div class="meta"><span class="area">Arte y Cultura</span></div></div></li>
+      <li class="ok"><span class="n">7</span><div class="body"><div class="name">Se comunica oralmente en su lengua materna</div><div class="meta"><span class="area">Comunicación</span><span class="chip">Califica YoTeLeoEseLibro</span></div></div></li>
+      <li class="ok"><span class="n">8</span><div class="body"><div class="name">Lee diversos tipos de textos escritos en su lengua materna</div><div class="meta"><span class="area">Comunicación</span><span class="chip">Califica YoTeLeoEseLibro</span></div></div></li>
+      <li><span class="n">9</span><div class="body"><div class="name">Escribe diversos tipos de textos en su lengua materna</div><div class="meta"><span class="area">Comunicación</span></div></div></li>
+      <li><span class="n">10</span><div class="body"><div class="name">Se comunica oralmente en castellano como segunda lengua</div><div class="meta"><span class="area">Castellano como segunda lengua*</span></div></div></li>
+      <li><span class="n">11</span><div class="body"><div class="name">Lee textos escritos en castellano como segunda lengua</div><div class="meta"><span class="area">Castellano como segunda lengua*</span></div></div></li>
+      <li><span class="n">12</span><div class="body"><div class="name">Escribe diversos tipos de textos en castellano como segunda lengua</div><div class="meta"><span class="area">Castellano como segunda lengua*</span></div></div></li>
+      <li><span class="n">13</span><div class="body"><div class="name">Se comunica oralmente en inglés como lengua extranjera</div><div class="meta"><span class="area">Inglés</span></div></div></li>
+      <li><span class="n">14</span><div class="body"><div class="name">Lee diversos tipos de textos escritos en inglés como lengua extranjera</div><div class="meta"><span class="area">Inglés</span></div></div></li>
+      <li><span class="n">15</span><div class="body"><div class="name">Escribe diversos tipos de textos en inglés como lengua extranjera</div><div class="meta"><span class="area">Inglés</span></div></div></li>
+      <li><span class="n">16</span><div class="body"><div class="name">Convive y participa democráticamente</div><div class="meta"><span class="area">Desarrollo Personal, Ciudadanía y Cívica</span></div></div></li>
+      <li class="ok"><span class="n">17</span><div class="body"><div class="name">Construye interpretaciones históricas</div><div class="meta"><span class="area">Ciencias Sociales</span><span class="chip">Califica YoTeLeoEseLibro</span></div></div></li>
+      <li><span class="n">18</span><div class="body"><div class="name">Gestiona responsablemente el espacio y el ambiente</div><div class="meta"><span class="area">Ciencias Sociales</span></div></div></li>
+      <li class="ok"><span class="n">19</span><div class="body"><div class="name">Gestiona responsablemente los recursos económicos</div><div class="meta"><span class="area">Ciencias Sociales</span><span class="chip">Califica YoTeLeoEseLibro</span></div></div></li>
+      <li><span class="n">20</span><div class="body"><div class="name">Indaga mediante métodos científicos para construir sus conocimientos</div><div class="meta"><span class="area">Ciencia y Tecnología</span></div></div></li>
+      <li><span class="n">21</span><div class="body"><div class="name">Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo</div><div class="meta"><span class="area">Ciencia y Tecnología</span></div></div></li>
+      <li><span class="n">22</span><div class="body"><div class="name">Diseña y construye soluciones tecnológicas para resolver problemas de su entorno</div><div class="meta"><span class="area">Ciencia y Tecnología</span></div></div></li>
+      <li><span class="n">23</span><div class="body"><div class="name">Resuelve problemas de cantidad</div><div class="meta"><span class="area">Matemática</span></div></div></li>
+      <li><span class="n">24</span><div class="body"><div class="name">Resuelve problemas de regularidad, equivalencia y cambio</div><div class="meta"><span class="area">Matemática</span></div></div></li>
+      <li><span class="n">25</span><div class="body"><div class="name">Resuelve problemas de gestión de datos e incertidumbre</div><div class="meta"><span class="area">Matemática</span></div></div></li>
+      <li><span class="n">26</span><div class="body"><div class="name">Resuelve problemas de forma, movimiento y localización</div><div class="meta"><span class="area">Matemática</span></div></div></li>
+      <li><span class="n">27</span><div class="body"><div class="name">Gestiona proyectos de emprendimiento económico o social</div><div class="meta"><span class="area">Educación para el Trabajo</span></div></div></li>
+      <li class="ok"><span class="n">28</span><div class="body"><div class="name">Se desenvuelve en los entornos virtuales generados por las TIC</div><div class="meta"><span class="area">Competencia transversal</span><span class="chip">Califica YoTeLeoEseLibro</span></div></div></li>
+      <li class="ok"><span class="n">29</span><div class="body"><div class="name">Gestiona su aprendizaje de manera autónoma</div><div class="meta"><span class="area">Competencia transversal</span><span class="chip">Califica YoTeLeoEseLibro</span></div></div></li>
+      <li><span class="n">30</span><div class="body"><div class="name">Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas</div><div class="meta"><span class="area">Educación Religiosa</span></div></div></li>
+      <li><span class="n">31</span><div class="body"><div class="name">Asume la experiencia del encuentro personal y comunitario con Dios en su proyecto de vida en coherencia con su creencia religiosa</div><div class="meta"><span class="area">Educación Religiosa</span></div></div></li>
+    </ol>
+    <p class="list-note">Son 29 competencias de áreas curriculares y 2 competencias transversales (28 y 29). *Castellano como segunda lengua se desarrolla en colegios bilingües, con estudiantes cuya lengua materna es una lengua originaria o la lengua de señas. Las áreas indicadas corresponden a secundaria.</p>
+  </section>
+
+  <!-- BLOQUE 3: LAS 7 DE YOTELEOESELIBRO -->
+  <section class="block" id="calificamos">
+    <div class="block-title">
+      <div class="step">3</div>
+      <div><h2>Las 7 competencias en las que calificamos</h2><p>Gobierno del Perú (CNEB) vs. YoTeLeoEseLibro.com</p></div>
+    </div>
 
   <div class="grid">
     <div class="colhead left">
       <div class="num">31</div>
-      <div><h2>Lo que exige el gobierno peruano (CNEB)</h2><p>Competencias que todo escolar desarrolla al terminar el colegio</p></div>
+      <div><h2>Lo que exige el gobierno peruano (CNEB)</h2><p>7 de las 31 competencias que todo escolar desarrolla al terminar el colegio</p></div>
     </div>
     <div class="midhead"></div>
     <div class="colhead right">
@@ -99,46 +229,48 @@
       <div><h2>Lo que ofrece YoTeLeoEseLibro.com</h2><p>Cómo la plataforma apoya cada una de estas 7 competencias</p></div>
     </div>
 
-    <!-- 1 -->
-    <div class="cell left"><div class="badge">1</div><div class="txt"><div class="name">Lee diversos tipos de textos escritos</div><span class="area">Comunicación</span></div></div>
+    <!-- 8 -->
+    <div class="cell left"><div class="badge">8</div><div class="txt"><div class="name">Lee diversos tipos de textos escritos en su lengua materna</div><span class="area">Comunicación</span></div></div>
     <div class="mid"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div class="cell right"><div class="txt"><p>Libros y PDF completos narrados en audio natural en español; más horas de lectura real y accesible.</p></div></div>
 
-    <!-- 2 -->
-    <div class="cell left"><div class="badge">2</div><div class="txt"><div class="name">Se comunica oralmente en lengua materna</div><span class="area">Comunicación</span></div></div>
+    <!-- 7 -->
+    <div class="cell left"><div class="badge">7</div><div class="txt"><div class="name">Se comunica oralmente en su lengua materna</div><span class="area">Comunicación</span></div></div>
     <div class="mid"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div class="cell right"><div class="txt"><p><b>Memor.iA:</b> conversa por voz con el libro para explicar, preguntar y argumentar ideas.</p></div></div>
 
-    <!-- 3 -->
-    <div class="cell left"><div class="badge">3</div><div class="txt"><div class="name">Construye interpretaciones históricas</div><span class="area">Ciencias Sociales</span></div></div>
+    <!-- 17 -->
+    <div class="cell left"><div class="badge">17</div><div class="txt"><div class="name">Construye interpretaciones históricas</div><span class="area">Ciencias Sociales</span></div></div>
     <div class="mid"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div class="cell right"><div class="txt"><p>Serie <b>Historia del Perú</b> (español y quechua) para comprender procesos históricos del país.</p></div></div>
 
-    <!-- 4 -->
-    <div class="cell left"><div class="badge">4</div><div class="txt"><div class="name">Gestiona responsablemente los recursos económicos</div><span class="area">Ciencias Sociales</span></div></div>
+    <!-- 19 -->
+    <div class="cell left"><div class="badge">19</div><div class="txt"><div class="name">Gestiona responsablemente los recursos económicos</div><span class="area">Ciencias Sociales</span></div></div>
     <div class="mid"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div class="cell right"><div class="txt"><p>Libros de finanzas personales y emprendimiento narrados y conversables.</p></div></div>
 
-    <!-- 5 -->
-    <div class="cell left"><div class="badge">5</div><div class="txt"><div class="name">Construye su identidad</div><span class="area">Desarrollo Personal, Ciudadanía y Cívica</span></div></div>
+    <!-- 1 -->
+    <div class="cell left"><div class="badge">1</div><div class="txt"><div class="name">Construye su identidad</div><span class="area">Desarrollo Personal, Ciudadanía y Cívica</span></div></div>
     <div class="mid"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div class="cell right"><div class="txt"><p>Raíces históricas, cultura peruana e interculturalidad en español y quechua.</p></div></div>
 
-    <!-- 6 -->
-    <div class="cell left"><div class="badge">6</div><div class="txt"><div class="name">Se desenvuelve en los entornos virtuales generados por las TIC</div><span class="area">Competencia transversal</span></div></div>
+    <!-- 28 -->
+    <div class="cell left"><div class="badge">28</div><div class="txt"><div class="name">Se desenvuelve en los entornos virtuales generados por las TIC</div><span class="area">Competencia transversal</span></div></div>
     <div class="mid"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div class="cell right"><div class="txt"><p><b>App</b> digital con propósito educativo real para gestionar información y aprendizaje.</p></div></div>
 
-    <!-- 7 -->
-    <div class="cell left"><div class="badge">7</div><div class="txt"><div class="name">Gestiona su aprendizaje de manera autónoma</div><span class="area">Competencia transversal</span></div></div>
+    <!-- 29 -->
+    <div class="cell left"><div class="badge">29</div><div class="txt"><div class="name">Gestiona su aprendizaje de manera autónoma</div><span class="area">Competencia transversal</span></div></div>
     <div class="mid"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div class="cell right"><div class="txt"><p>Cada estudiante elige qué libro escuchar, su ritmo y su horario.</p></div></div>
   </div>
 
   <footer>
-    <p class="ctx"><b>Contexto:</b> Encuesta Nacional de Lectura 2022 (47,3 % leyó al menos un libro en el año) · CNEB vigente (R.M. 281-2016 y R.M. 159-2017).</p>
-    <p class="note"><b>Nota:</b> Alineamiento curricular (sin estudio de impacto propio aún). Las otras 24 competencias del CNEB cubren áreas como Educación Física, Religión, Arte, Matemática o Ciencias.</p>
+    <p class="ctx"><b>Contexto:</b> Encuesta Nacional de Lectura 2022: el 47,3 % de los peruanos de 18 a 64 años leyó al menos un libro en los últimos 12 meses · PISA 2022: Perú obtuvo 408 puntos en Lectura, prácticamente en el nivel mínimo (407) · CNEB vigente (R.M. N.° 281-2016-MINEDU y R.M. N.° 159-2017-MINEDU).</p>
+    <p class="note"><b>Nota:</b> Es un alineamiento curricular (sin estudio de impacto propio aún). Las otras 24 competencias del CNEB corresponden a áreas como Matemática, Ciencia y Tecnología, Educación Física, Arte y Cultura, Inglés, Educación Religiosa o Educación para el Trabajo, que la plataforma no cubre directamente.</p>
+    <p class="src">Fuente de las competencias: Currículo Nacional de la Educación Básica, Ministerio de Educación del Perú (<a href="https://www.minedu.gob.pe/curriculo/pdf/curriculo-nacional-de-la-educacion-basica.pdf">minedu.gob.pe/curriculo</a>).</p>
   </footer>
+  </section>
 </div>
 </body>
 </html>
